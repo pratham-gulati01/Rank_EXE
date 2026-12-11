@@ -843,7 +843,7 @@ export const SetupApp = ({ onBack }: { onBack?: () => void } = {}) => {
         <button
           type="button"
           className="primary setup-publish-btn"
-          disabled={busy || !title.trim() || !validCount}
+          disabled={busy || !validCount}
           onClick={() => void publish()}
         >
           <span>{busy ? 'Publishing…' : 'Publish'}</span>

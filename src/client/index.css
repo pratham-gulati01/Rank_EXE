@@ -1293,6 +1293,142 @@ html.setup-no-scroll,body.setup-no-scroll,body.setup-no-scroll #root{height:100%
   }
 }
 
+/* Pick a Side: uniform equal-height aligned boxes for text, image, or mixed duels */
+.game-post-shell:has(.versus-panel) .play-page {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  padding: 6px 0 !important;
+  gap: 6px !important;
+}
+.game-panel.versus-panel {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.versus-panel > .versus-duel {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) 32px minmax(0, 1fr) !important;
+  gap: 4px !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  overflow: hidden !important;
+}
+.versus-duel > .versus-choice {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+}
+.versus-duel > .versus-choice.duel-top {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+.versus-duel > .versus-choice.duel-bottom {
+  grid-column: 1 !important;
+  grid-row: 3 !important;
+}
+.versus-duel > .versus-divider {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  align-self: center !important;
+  justify-self: center !important;
+  margin: 0 !important;
+}
+.versus-duel > .versus-choice:has(.entry-text-only) {
+  background: linear-gradient(145deg, #1b212c, #131720) !important;
+  border-color: #2e394c !important;
+}
+.versus-duel > .versus-choice:has(.entry-text-only):hover {
+  border-color: var(--game-accent, #7397d6) !important;
+  background: linear-gradient(145deg, #212a38, #171d28) !important;
+}
+.versus-duel .entry-tile.entry-large {
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+.versus-duel .entry-tile.entry-large > img,
+.versus-duel .entry-tile.entry-large > video {
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+}
+.versus-duel .entry-tile.entry-large > strong {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+.versus-duel .entry-tile.entry-large.entry-text-only {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 12px 16px !important;
+  overflow-y: auto !important;
+}
+.versus-duel .entry-tile.entry-large.entry-text-only .text-card-label {
+  margin: auto !important;
+  width: 100% !important;
+  font-size: clamp(16px, 3.8vw, 26px) !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+@media (max-width: 600px) {
+  .game-panel.versus-panel {
+    padding: 6px !important;
+  }
+  .versus-panel > .versus-duel {
+    grid-template-rows: minmax(0, 1fr) 28px minmax(0, 1fr) !important;
+    gap: 3px !important;
+  }
+  .versus-duel .entry-tile.entry-large.entry-text-only {
+    padding: 10px 12px !important;
+  }
+  .versus-duel .entry-tile.entry-large.entry-text-only .text-card-label {
+    font-size: clamp(15px, 4.4vw, 22px) !important;
+  }
+}
+
+
 
 
 
